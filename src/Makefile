@@ -42,6 +42,10 @@ LDFLAGS_Pissb	= $(LDFLAGS) -lsndfile -lliquid
 ../tune : tune.cpp 
 	$(CXX) $(CXXFLAGS) -o ../tune tune.cpp  $(LDFLAGS)
 
+# Opt-in RP1 carrier test. RP1_UAPI points to include/uapi in the Raspberry Pi kernel tree.
+../tune-rp1: tune-rp1.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 $(if $(RP1_UAPI),-I"$(RP1_UAPI)") -o $@ $<
+
 ../freedv : freedv/freedv.cpp 
 	$(CXX) $(CXXFLAGS) -o ../freedv freedv/freedv.cpp  $(LDFLAGS)
 
@@ -92,7 +96,7 @@ CFLAGS_Pidcf77	= -Wall -g -O2 -Wno-unused-variable
 ../pidcf77 : ../dcf77/pidcf77.c
 	$(CC) $(CFLAGS_Piam) -o ../pidcf77 ../dcf77/pidcf77.c  $(LDFLAGS)
 clean:
-	rm -f  ../dvbrf ../sendiq ../pissb ../pisstv ../pifsq ../pifm ../piam ../pidcf77 ../pichirp ../tune ../freedv ../piopera ../spectrumpaint ../pocsag ../pifmrds ../rpitx ../sendook ../foxhunt ../morse ../pift8
+	rm -f  ../tune-rp1 ../dvbrf ../sendiq ../pissb ../pisstv ../pifsq ../pifm ../piam ../pidcf77 ../pichirp ../tune ../freedv ../piopera ../spectrumpaint ../pocsag ../pifmrds ../rpitx ../sendook ../foxhunt ../morse ../pift8
 
 install: all
 	install -m 0755 ../pisstv $(INSTALL_DIR)

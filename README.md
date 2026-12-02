@@ -47,6 +47,19 @@ sudo reboot
 
 Plug a wire on GPIO 4, means Pin 7 of the GPIO header ([header P1](http://elinux.org/RPi_Low-level_peripherals#General_Purpose_Input.2FOutput_.28GPIO.29)). This acts as the antenna. The optimal length of the wire depends the frequency you want to transmit on, but it works with a few centimeters for local testing.
 
+## Experimental Pi 5 and CM5 GPIO4 test
+
+The RP1 PIO test utility can generate a bounded square-wave carrier on GPIO4. It builds separately from the transmitter modes that depend on librpitx. The running Raspberry Pi kernel needs the RP1 PIO driver and the GPIO v2 character-device interface.
+
+Set RP1_UAPI to the include/uapi directory from the Raspberry Pi kernel source tree:
+
+```sh
+make -C src ../tune-rp1 RP1_UAPI="$RP1_UAPI"
+./tune-rp1 --check
+```
+
+With the antenna disconnected, `./tune-rp1 --verify-pad` checks whether the GPIO input register sees transitions during a 200 Hz burst. A conducted measurement at the connector verifies the path from the GPIO to the jack. See `./tune-rp1 --help` for the finite bench-test and offline planning options.
+
 # How to use it
 ![easymenu](/doc/easymenu.png)
 ## Easytest
